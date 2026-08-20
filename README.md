@@ -19,3 +19,9 @@ This repository contains the configuration and deployment instructions for integ
    `DATABASE_URL='postgres://<db-user>:<db-password>@<rds-endpoint-url>:5432/<db-name>'`
 5. Restart the application daemon to apply the new connection string:
    `sudo systemctl restart bakerydemo.service`
+
+## Assignment 2: DynamoDB Integration (NoSQL)
+A lightweight Flask API (`dynamo_app.py`) was deployed alongside the main application on Port 5000 to fulfill the NoSQL requirement. 
+* **Database:** AWS DynamoDB (Table: `CloudStudents`)
+* **Security:** Access is strictly controlled via an EC2 IAM Role (`AmazonDynamoDBFullAccess`). No AWS credentials are hardcoded.
+* **Datatypes:** The API schema implements 5 DynamoDB attribute types: String, Number, Boolean, List, and Map.
